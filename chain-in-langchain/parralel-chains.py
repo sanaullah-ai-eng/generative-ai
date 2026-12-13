@@ -1,7 +1,5 @@
-# Hugging Face model not found and so this not work for know when i found i edit this later 
 from langchain_google_genai import GoogleGenerativeAI
 from dotenv import load_dotenv
-from langchain_huggingface import ChatHuggingFace , HuggingFaceEndpoint
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnableParallel
@@ -9,12 +7,7 @@ from langchain_core.runnables import RunnableParallel
 
 load_dotenv()
 model1 = GoogleGenerativeAI(model ="gemini-3.5-flash-lite")
-base_llm2 = HuggingFaceEndpoint(
-    repo_id="meta-llama/Llama-3.1-8B-Instruct",
-    provider="auto",
-
-)
-model2 = ChatHuggingFace(llm=base_llm2)
+model2 = GoogleGenerativeAI(model ="gemini-3.5-flash-lite")
 
 
 prompt1 = PromptTemplate(
@@ -67,9 +60,10 @@ The support vector machines in scikit-learn support both dense (numpy.ndarray an
 
 result = chain.invoke({'text':text})
 
+print("=== FULL MERGED RESULT ===")
 print(result)
 
-chain.get_graph().print_ascii()
+
 
 
 
