@@ -3,7 +3,7 @@ from dotenv import load_dotenv
 import streamlit as st
 
 load_dotenv()
-model = ChatGoogleGenerativeAI(model="gemini-embedding-001")
+model = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite")
 
 st.header('Research Tools')
 user_input = st.text_input("Enter Your prompt ")
