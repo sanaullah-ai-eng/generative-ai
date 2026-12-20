@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 load_dotenv()
 llm = HuggingFaceEndpoint(
     repo_id="meta-llama/Llama-3.2-3B-Instruct",
-    task="text-generation"
+    task='text-generation'
 )
 model = ChatHuggingFace(llm=llm)
 result=model.invoke("the world big money tickone.")
